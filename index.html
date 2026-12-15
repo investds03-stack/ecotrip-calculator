@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estime o impacto ambiental de uma viagem entre cidades brasileiras.">
+  <title>Calculadora EcoTrip</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Os scripts deferidos carregam sem bloquear a leitura do HTML e mantêm esta ordem. -->
+  <script src="routes-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Calculadora EcoTrip</h1>
+    <p>Simule as emissões de CO₂ e o custo estimado de compensação da sua viagem.</p>
+  </header>
+
+  <main>
+    <!-- O formulário recebe a rota e o meio de transporte para o cálculo. -->
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">Calcule o impacto da sua viagem</h2>
+      <form id="trip-form">
+        <div>
+          <label for="route">Rota</label>
+          <!-- O app.js preencherá as opções usando as rotas de routes-data.js. -->
+          <select id="route" name="route" required>
+            <option value="">Carregando rotas...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="transport">Meio de transporte</label>
+          <select id="transport" name="transport" required>
+            <option value="">Selecione um meio de transporte</option>
+            <option value="car">Carro</option>
+            <option value="bus">Ônibus</option>
+            <option value="airplane">Avião</option>
+          </select>
+        </div>
+
+        <button type="submit">Calcular Impacto</button>
+      </form>
+    </section>
+
+    <!-- aria-live anuncia atualizações do resultado para leitores de tela. -->
+    <section id="result" aria-labelledby="result-title" aria-live="polite">
+      <h2 id="result-title">Resultado da simulação</h2>
+      <p id="result-message">Escolha uma rota e um meio de transporte para começar.</p>
+      <dl>
+        <div>
+          <dt>Distância</dt>
+          <dd id="result-distance">—</dd>
+        </div>
+        <div>
+          <dt>CO₂ emitido</dt>
+          <dd id="result-emissions">—</dd>
+        </div>
+        <div>
+          <dt>Custo estimado de compensação</dt>
+          <dd id="result-compensation">—</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
